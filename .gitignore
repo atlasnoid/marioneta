@@ -1,0 +1,10 @@
+.pio/
+__pycache__/
+*.pyc
+ui/dist/
+# working captures for reviews (the final set has no prefix)
+docs/screenshots/v[0-9]-*
+docs/screenshots/PRONTO*.txt
+.scratch/
+pages/
+.wrangler/

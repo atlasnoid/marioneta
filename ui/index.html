@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Marioneta</title>
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='46 46 140 140'%3E%3Crect x='46' y='46' width='140' height='140' rx='30' fill='%231b1b1b'/%3E%3Cg fill='none' stroke='%23f2f2f0' stroke-width='10'%3E%3Ccircle cx='116' cy='116' r='44'/%3E%3Ccircle cx='126' cy='124' r='24'/%3E%3C/g%3E%3Ccircle cx='132' cy='128' r='9' fill='%23C7ABFF'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('marioneta.tema')==='claro')document.documentElement.dataset.tema='claro'}catch(e){}</script>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="chrome">
+  <div class="top">
+    <div class="brand"><svg viewBox="46 46 140 140" aria-hidden="true"><rect x="46" y="46" width="140" height="140" rx="30"/><g><circle cx="116" cy="116" r="44"/><circle cx="126" cy="124" r="24"/></g><circle class="dotm" cx="132" cy="128" r="9"/></svg><span class="bt"><b>Marioneta</b><small>by atlas noid</small></span></div>
+    <div class="conn" id="conn" role="status" aria-live="polite"><i></i><span id="connTxt">…</span></div>
+    <button class="lang" id="lang" type="button" aria-label="Language">PT · EN</button>
+    <button class="gear" id="cfgBtn" type="button" data-ia="cfgTitle" aria-label="Configure"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9"/></svg></button>
+  </div>
+  <div class="dock">
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-move" data-view="move" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 18l4-7"/></svg><span data-i="tabMove">Mover</span></button>
+      <button role="tab" id="tab-pad" data-view="pad" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><circle cx="17.5" cy="9" r="2"/><path d="M17.5 14v5"/></svg><span data-i="tabPad">Comando</span></button>
+      <button role="tab" id="tab-poses" data-view="poses" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v15l-6-4-6 4z"/></svg><span data-i="tabPoses">Poses</span></button>
+    </nav>
+    <button class="stop" id="stop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i="stopAll">Soltar tudo</span></button>
+  </div>
+</header>
+
+<div class="offline-note" id="offNote" hidden></div>
+
+<main>
+  <section id="v-move" class="view" aria-labelledby="tab-move">
+    <div class="photo" id="photoStrip" hidden></div>
+    <div class="picker" id="picker" role="tablist"></div>
+    <div class="servos" id="servos"></div>
+    <div class="speed">
+      <div class="speed-head"><b data-i="speed">Velocidade</b><span id="speedTxt"></span></div>
+      <div class="seg" id="speedSeg"></div>
+    </div>
+  </section>
+
+  <section id="v-poses" class="view" aria-labelledby="tab-poses" hidden>
+    <div class="pcol">
+    <div class="save-pose">
+      <h2 data-i="savePoseH">Guardar a posição atual</h2>
+      <p class="hint" data-i="savePoseHint">Grava onde estão os servos ativos. Os soltos ficam de fora.</p>
+      <form id="poseForm" class="inline-form">
+        <input id="poseName" type="text" maxlength="16" autocomplete="off" enterkeyhint="done">
+        <button class="btn primary" type="submit" data-i="save">Guardar</button>
+      </form>
+    </div>
+
+    <div class="list-block">
+      <h2 data-i="posesH">Poses</h2>
+      <ul class="rows" id="poseList"></ul>
+    </div>
+    </div>
+    <div class="scol">
+
+    <div class="list-block">
+      <h2 data-i="seqH">Sequências</h2>
+      <ul class="rows" id="seqList"></ul>
+      <details class="builder" id="builder">
+        <summary><span data-i="newSeq">Nova sequência</span></summary>
+        <div class="builder-body" id="builderBody"></div>
+      </details>
+    </div>
+    </div>
+  </section>
+<section id="v-cfg" class="view cfg" hidden aria-labelledby="cfgTitle">
+  <h1 id="cfgTitle">Configurar</h1>
+  <div id="cfgBody"></div>
+  <input type="file" id="photoFile" accept="image/*" hidden>
+  <input type="file" id="profileFile" accept="application/json,.json" hidden>
+</section>
+</main>
+
+<section id="v-pad" class="pad" hidden aria-label="Control">
+  <div class="pad-top">
+    <button class="btn sec" id="padBack" type="button"><span data-i="padBack">Sair</span></button>
+    <div class="conn" id="padConn"><i></i><span></span></div>
+    <button class="ghost icon" id="padMapBtn" type="button" data-ia="padMap" aria-label="Mapping"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+    <button class="ghost icon" id="padFs" type="button" data-ia="fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <span class="grow"></span>
+    <button class="stop" id="padStop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i="stopAll">Soltar tudo</span></button>
+  </div>
+  <div class="pad-mid">
+    <div class="tilt" id="tiltPanel" hidden>
+      <svg class="bubble" id="bubbleSvg" viewBox="0 0 200 200" role="img" aria-label="Level">
+        <circle class="r1" cx="100" cy="100" r="86"/><circle class="r2" cx="100" cy="100" r="43"/>
+        <path class="cross" d="M100 16v168M16 100h168"/>
+        <circle class="dz" cx="100" cy="100" r="10"/>
+        <circle class="bb idle" cx="100" cy="100" r="14"/>
+      </svg>
+      <div class="tilt-side">
+        <div class="tilt-read" id="tiltRead"></div>
+        <button class="btn primary" id="tiltZero" type="button"></button>
+      </div>
+      <p class="tilt-msg" id="tiltMsg" role="status" aria-live="polite"></p>
+      <a class="btn sec" id="tiltSecureLink" href="#" hidden></a>
+      <p class="tilt-msg" id="tiltHelp" hidden></p>
+    </div>
+    <div class="pad-banner" id="padBanner" hidden><span id="padBannerTxt"></span><button class="btn primary" id="padHomeBtn" type="button"></button></div>
+    <div class="pad-layers" id="padLayers" hidden></div>
+    <div class="pad-poses" id="padPoses"></div>
+    <div class="pad-pts" id="padPts" hidden></div>
+    <div class="pad-grip">
+      <button class="grip" type="button" data-g="1"><b>+</b><small></small></button>
+      <button class="grip" type="button" data-g="-1"><b>−</b><small></small></button>
+    </div>
+  </div>
+  <div class="map-editor" id="mapEditor"><h3></h3><p class="hint"></p><div class="ctl-ed" id="mapCtl"></div><div class="layers-ed" id="mapLayers"></div><div class="rows2"></div><button type="button" class="btn primary" id="mapDone"></button></div>
+  <div class="tilt-right" id="tiltRight"></div>
+  <div class="stick l" id="stickL"><div class="base"><div class="knob"></div></div><span class="cap"></span></div>
+  <div class="stick r" id="stickR"><div class="base"><div class="knob"></div></div><span class="cap"></span></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>/*JS*/</script>
+</body>
+</html>

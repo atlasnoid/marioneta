@@ -1,0 +1,302 @@
+{
+  "perfil": 1,
+  "nome": "Braço Bot'n Roll 4-DOF",
+  "placa": "esp32dev",
+  "atuadores": [
+    {
+      "id": 1,
+      "nome": "Ombro",
+      "tipo": "servo",
+      "pino": 13,
+      "min": 20,
+      "max": 150,
+      "casa": 72,
+      "inverter": false,
+      "posFoto": {
+        "x": 0.38,
+        "y": 0.6
+      },
+      "canal": "gpio:13",
+      "pontos": [
+        {
+          "nome": "Em baixo",
+          "angulo": 20
+        },
+        {
+          "nome": "Pegar",
+          "angulo": 55
+        },
+        {
+          "nome": "Largar",
+          "angulo": 100
+        },
+        {
+          "nome": "Em cima",
+          "angulo": 150
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "Garra",
+      "tipo": "servo",
+      "pino": 25,
+      "min": 40,
+      "max": 120,
+      "casa": 95,
+      "inverter": false,
+      "posFoto": {
+        "x": 0.76,
+        "y": 0.35
+      },
+      "canal": "gpio:25",
+      "pontos": [
+        {
+          "nome": "Fechada",
+          "angulo": 40
+        },
+        {
+          "nome": "Pegar copo",
+          "angulo": 62
+        },
+        {
+          "nome": "Meio",
+          "angulo": 85
+        },
+        {
+          "nome": "Aberta",
+          "angulo": 120
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nome": "Base",
+      "tipo": "servo",
+      "pino": 27,
+      "min": 0,
+      "max": 180,
+      "casa": 130,
+      "inverter": false,
+      "posFoto": {
+        "x": 0.3,
+        "y": 0.79
+      },
+      "canal": "gpio:27"
+    },
+    {
+      "id": 4,
+      "nome": "Cotovelo",
+      "tipo": "servo",
+      "pino": 26,
+      "min": 30,
+      "max": 160,
+      "casa": 58,
+      "inverter": false,
+      "posFoto": {
+        "x": 0.55,
+        "y": 0.33
+      },
+      "canal": "gpio:26",
+      "pontos": [
+        {
+          "nome": "Recolhido",
+          "angulo": 30
+        },
+        {
+          "nome": "Esticado",
+          "angulo": 160
+        }
+      ]
+    }
+  ],
+  "controladores": [
+    {
+      "tipo": "inclinacao"
+    },
+    {
+      "tipo": "juntas"
+    },
+    {
+      "tipo": "ik",
+      "cadeia": "braco"
+    }
+  ],
+  "cadeias": [
+    {
+      "id": "braco",
+      "tipo": "braco-4dof",
+      "base": 3,
+      "ombro": 1,
+      "cotovelo": 4,
+      "garra": 2,
+      "segmentos": {
+        "umero": 80,
+        "antebraco": 80,
+        "ponta": 55
+      },
+      "calibracao": {
+        "ombro": {
+          "zero": 0,
+          "sinal": 1
+        },
+        "cotovelo": {
+          "zero": 0,
+          "sinal": 1
+        }
+      }
+    }
+  ],
+  "comando": {
+    "layout": "2joysticks",
+    "controlador": "inclinacao",
+    "camadas": [
+      {
+        "nome": "",
+        "mapeamento": [
+          {
+            "controlo": "joyE.x",
+            "atuador": 3,
+            "modo": "velocidade",
+            "ganho": 1
+          },
+          {
+            "controlo": "joyE.y",
+            "atuador": 1,
+            "modo": "velocidade",
+            "ganho": 1
+          },
+          {
+            "controlo": "joyD.y",
+            "atuador": 4,
+            "modo": "velocidade",
+            "ganho": 1
+          }
+        ],
+        "botoes": [
+          {
+            "controlo": "btnMais",
+            "atuador": 2,
+            "modo": "velocidade",
+            "ganho": 0.55,
+            "rotulo": {
+              "pt": "Abrir",
+              "en": "Open"
+            }
+          },
+          {
+            "controlo": "btnMenos",
+            "atuador": 2,
+            "modo": "velocidade",
+            "ganho": 0.55,
+            "rotulo": {
+              "pt": "Fechar",
+              "en": "Close"
+            }
+          }
+        ]
+      }
+    ],
+    "inclinacao": {
+      "zonaMorta": 4,
+      "anguloMax": 25,
+      "inverterX": false,
+      "inverterY": false,
+      "mapeamento": [
+        {
+          "controlo": "tilt.y",
+          "atuador": 1,
+          "modo": "velocidade",
+          "ganho": 1
+        },
+        {
+          "controlo": "tilt.x",
+          "atuador": 3,
+          "modo": "velocidade",
+          "ganho": 1
+        },
+        {
+          "controlo": "joyE.y",
+          "atuador": 4,
+          "modo": "velocidade",
+          "ganho": 1
+        }
+      ],
+      "botoes": [
+        {
+          "controlo": "btnMais",
+          "atuador": 2,
+          "modo": "velocidade",
+          "ganho": 0.55,
+          "rotulo": {
+            "pt": "Abrir",
+            "en": "Open"
+          }
+        },
+        {
+          "controlo": "btnMenos",
+          "atuador": 2,
+          "modo": "velocidade",
+          "ganho": 0.55,
+          "rotulo": {
+            "pt": "Fechar",
+            "en": "Close"
+          }
+        }
+      ]
+    }
+  },
+  "poses": [
+    {
+      "nome": "Casa",
+      "valores": [
+        72,
+        95,
+        130,
+        58
+      ]
+    },
+    {
+      "nome": "Pegar",
+      "valores": [
+        110,
+        45,
+        130,
+        100
+      ]
+    },
+    {
+      "nome": "Largar",
+      "valores": [
+        80,
+        110,
+        60,
+        100
+      ]
+    }
+  ],
+  "sequencias": [
+    {
+      "nome": "Arrumar",
+      "repetir": false,
+      "passos": [
+        {
+          "pose": "Casa",
+          "espera_ms": 800
+        },
+        {
+          "pose": "Pegar",
+          "espera_ms": 1500
+        },
+        {
+          "pose": "Largar",
+          "espera_ms": 1000
+        },
+        {
+          "pose": "Casa",
+          "espera_ms": 500
+        }
+      ]
+    }
+  ]
+}

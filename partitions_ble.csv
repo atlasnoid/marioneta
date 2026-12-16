@@ -1,0 +1,10 @@
+# Marioneta 2.6 (Bluetooth build): ONE big app slot, no over-the-air slot.
+# nvs, otadata, spiffs (LittleFS) and coredump keep EXACTLY the offsets and sizes of the default table, so flashing this over USB
+# never touches the saved calibration/limits (NVS 0x9000) nor the robot photo and profile extras (LittleFS 0x290000).
+# Only app1 (0x150000) is merged into app0.
+# Name,   Type, SubType, Offset,  Size,     Flags
+nvs,      data, nvs,     0x9000,  0x5000,
+otadata,  data, ota,     0xe000,  0x2000,
+app0,     app,  ota_0,   0x10000, 0x280000,
+spiffs,   data, spiffs,  0x290000,0x160000,
+coredump, data, coredump,0x3F0000,0x10000,

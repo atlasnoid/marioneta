@@ -1,0 +1,216 @@
+{
+  "perfil": 1,
+  "nome": "Robô de 8 servos (exemplo)",
+  "placa": "esp32dev",
+  "atuadores": [
+    {
+      "id": 1,
+      "nome": "Base",
+      "tipo": "servo",
+      "canal": "gpio:13",
+      "pino": 13,
+      "min": 10,
+      "max": 170,
+      "casa": 90,
+      "inverter": false
+    },
+    {
+      "id": 2,
+      "nome": "Ombro",
+      "tipo": "servo",
+      "canal": "gpio:25",
+      "pino": 25,
+      "min": 10,
+      "max": 170,
+      "casa": 90,
+      "inverter": false
+    },
+    {
+      "id": 3,
+      "nome": "Cotovelo",
+      "tipo": "servo",
+      "canal": "gpio:27",
+      "pino": 27,
+      "min": 10,
+      "max": 170,
+      "casa": 90,
+      "inverter": false
+    },
+    {
+      "id": 4,
+      "nome": "Pulso",
+      "tipo": "servo",
+      "canal": "gpio:26",
+      "pino": 26,
+      "min": 10,
+      "max": 170,
+      "casa": 90,
+      "inverter": false
+    },
+    {
+      "id": 5,
+      "nome": "Rotação",
+      "tipo": "servo",
+      "canal": "gpio:14",
+      "pino": 14,
+      "min": 10,
+      "max": 170,
+      "casa": 90,
+      "inverter": false
+    },
+    {
+      "id": 6,
+      "nome": "Garra",
+      "tipo": "servo",
+      "canal": "gpio:16",
+      "pino": 16,
+      "min": 40,
+      "max": 120,
+      "casa": 90,
+      "inverter": false
+    },
+    {
+      "id": 7,
+      "nome": "Pan",
+      "tipo": "servo",
+      "canal": "gpio:17",
+      "pino": 17,
+      "min": 10,
+      "max": 170,
+      "casa": 90,
+      "inverter": true
+    },
+    {
+      "id": 8,
+      "nome": "Tilt",
+      "tipo": "servo",
+      "canal": "gpio:18",
+      "pino": 18,
+      "min": 10,
+      "max": 170,
+      "casa": 90,
+      "inverter": false
+    }
+  ],
+  "controladores": [
+    {
+      "tipo": "juntas"
+    }
+  ],
+  "comando": {
+    "layout": "2joysticks",
+    "controlador": "juntas",
+    "camadas": [
+      {
+        "nome": "Braço",
+        "mapeamento": [
+          {
+            "controlo": "joyE.x",
+            "atuador": 1,
+            "modo": "velocidade",
+            "ganho": 1
+          },
+          {
+            "controlo": "joyE.y",
+            "atuador": 2,
+            "modo": "velocidade",
+            "ganho": 1
+          },
+          {
+            "controlo": "joyD.y",
+            "atuador": 3,
+            "modo": "velocidade",
+            "ganho": 1
+          }
+        ],
+        "botoes": []
+      },
+      {
+        "nome": "Pulso",
+        "mapeamento": [
+          {
+            "controlo": "joyE.x",
+            "atuador": 5,
+            "modo": "velocidade",
+            "ganho": 1
+          },
+          {
+            "controlo": "joyE.y",
+            "atuador": 4,
+            "modo": "velocidade",
+            "ganho": 1
+          }
+        ],
+        "botoes": [
+          {
+            "controlo": "btnMais",
+            "atuador": 6,
+            "modo": "velocidade",
+            "ganho": 0.55,
+            "rotulo": {
+              "pt": "Abrir",
+              "en": "Open"
+            }
+          },
+          {
+            "controlo": "btnMenos",
+            "atuador": 6,
+            "modo": "velocidade",
+            "ganho": 0.55,
+            "rotulo": {
+              "pt": "Fechar",
+              "en": "Close"
+            }
+          }
+        ]
+      },
+      {
+        "nome": "Cabeça",
+        "mapeamento": [
+          {
+            "controlo": "joyE.x",
+            "atuador": 7,
+            "modo": "velocidade",
+            "ganho": 1
+          },
+          {
+            "controlo": "joyE.y",
+            "atuador": 8,
+            "modo": "posicao",
+            "ganho": 1
+          }
+        ],
+        "botoes": []
+      }
+    ]
+  },
+  "poses": [
+    {
+      "nome": "Casa",
+      "valores": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ]
+    },
+    {
+      "nome": "Olhar à esquerda",
+      "valores": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        40,
+        100
+      ]
+    }
+  ],
+  "sequencias": []
+}

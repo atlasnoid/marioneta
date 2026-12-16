@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="15">
+  <rect width="760" height="440" fill="#f5f0e6"/>
+  <text x="24" y="34" font-size="20" font-weight="700" fill="#2b2118">Braço — wiring</text>
+  <text x="24" y="56" fill="#6b5f52">Servos are powered from their own 5 V supply. Only the signal wires and GND go to the ESP32.</text>
+
+  <!-- ESP32 -->
+  <rect x="40" y="90" width="190" height="300" rx="14" fill="#2b2118"/>
+  <text x="135" y="120" text-anchor="middle" fill="#f5f0e6" font-weight="700">ESP32-DevKitC V4</text>
+  <text x="135" y="140" text-anchor="middle" fill="#bfae98" font-size="13">powered by USB (computer / charger)</text>
+  <g fill="#f5f0e6" font-size="14">
+    <circle cx="230" cy="180" r="6" fill="#e8a33d"/><text x="215" y="185" text-anchor="end">GPIO 13</text>
+    <circle cx="230" cy="230" r="6" fill="#e8a33d"/><text x="215" y="235" text-anchor="end">GPIO 25</text>
+    <circle cx="230" cy="280" r="6" fill="#e8a33d"/><text x="215" y="285" text-anchor="end">GPIO 27</text>
+    <circle cx="230" cy="330" r="6" fill="#e8a33d"/><text x="215" y="335" text-anchor="end">GPIO 26</text>
+    <circle cx="230" cy="368" r="6" fill="#3a3a3a" stroke="#f5f0e6"/><text x="215" y="373" text-anchor="end">GND</text>
+  </g>
+
+  <!-- servos -->
+  <g>
+    <rect x="470" y="150" width="150" height="46" rx="10" fill="#fff" stroke="#2b2118" stroke-width="2"/><text x="545" y="178" text-anchor="middle" font-weight="700">1 · Shoulder</text>
+    <rect x="470" y="205" width="150" height="46" rx="10" fill="#fff" stroke="#2b2118" stroke-width="2"/><text x="545" y="233" text-anchor="middle" font-weight="700">2 · Gripper</text>
+    <rect x="470" y="260" width="150" height="46" rx="10" fill="#fff" stroke="#2b2118" stroke-width="2"/><text x="545" y="288" text-anchor="middle" font-weight="700">3 · Base</text>
+    <rect x="470" y="315" width="150" height="46" rx="10" fill="#fff" stroke="#2b2118" stroke-width="2"/><text x="545" y="343" text-anchor="middle" font-weight="700">4 · Elbow</text>
+  </g>
+  <!-- signal wires (orange/yellow) -->
+  <g stroke="#e8a33d" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M236 180 H340 V162 H470"/>
+    <path d="M236 230 H350 V217 H470"/>
+    <path d="M236 280 H360 V272 H470"/>
+    <path d="M236 330 H370 V327 H470"/>
+  </g>
+  <text x="352" y="150" fill="#9a6a1a" font-size="13">signal (orange / yellow)</text>
+
+  <!-- power supply -->
+  <rect x="640" y="150" width="96" height="211" rx="12" fill="#1d6f72"/>
+  <text x="688" y="238" text-anchor="middle" fill="#fff" font-weight="700">5 V</text>
+  <text x="688" y="260" text-anchor="middle" fill="#fff" font-weight="700">2 A</text>
+  <text x="688" y="288" text-anchor="middle" fill="#cfe9ea" font-size="12">supply</text>
+  <text x="688" y="304" text-anchor="middle" fill="#cfe9ea" font-size="12">(not USB)</text>
+  <!-- + / - rails -->
+  <path d="M620 172 H636 M620 227 H636 M620 282 H636 M620 337 H636" stroke="#c0392b" stroke-width="3"/>
+  <path d="M470 190 H452 M470 245 H452 M470 300 H452 M470 355 H452" stroke="#6b4a2f" stroke-width="3"/>
+  <path d="M452 190 V396 H236 V368" stroke="#6b4a2f" stroke-width="3" fill="none"/>
+  <text x="300" y="414" fill="#6b4a2f" font-size="13">GND (brown / black) — supply GND, all servos and the ESP32 share one ground</text>
+  <text x="560" y="140" fill="#c0392b" font-size="13">+5 V (red) from supply to every servo</text>
+  <path d="M736 361 V380 H452" stroke="#6b4a2f" stroke-width="3" fill="none"/>
+  <text x="24" y="430" fill="#6b5f52" font-size="12">Add a 470–1000 µF capacitor across the 5 V rail near the servos to avoid brown-outs.</text>
+</svg>
